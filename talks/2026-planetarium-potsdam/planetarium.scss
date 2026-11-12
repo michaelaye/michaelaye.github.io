@@ -1,0 +1,234 @@
+/*-- scss:defaults --*/
+
+// Palette of the Planetarium Potsdam deck (black, Mars orange, CO2-ice blue)
+$pl-bg: #000000;
+$pl-text: #E8E8E8;
+$pl-muted: #8A8A8A;
+$pl-mars: #E07A3F;
+$pl-ice: #9FD3E6;
+$pl-sun: #F2C14E;
+
+$body-bg: $pl-bg;
+$body-color: $pl-text;
+$link-color: $pl-ice;
+$selection-bg: $pl-mars;
+
+$presentation-font-size-root: 34px;
+$presentation-heading-font: Cambria, "Source Serif Pro", Georgia, "Times New Roman", serif;
+$presentation-heading-color: $pl-text;
+$presentation-h2-font-size: 1.45em;
+$presentation-h3-font-size: 1.15em;
+$font-family-sans-serif: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+$code-color: $pl-ice;
+$code-bg: #141414;
+
+/*-- scss:rules --*/
+
+.reveal .slides section {
+  height: 100%;
+  text-align: left;
+}
+
+.reveal h2 {
+  font-weight: bold;
+  margin-bottom: 0.6em;
+}
+
+.reveal h3 {
+  color: $pl-mars;
+  font-weight: bold;
+}
+
+.reveal strong { color: $pl-mars; }
+.reveal em { color: $pl-ice; font-style: normal; }
+.reveal ul li::marker { color: $pl-mars; }
+.reveal ul li { margin-bottom: 0.35em; }
+.reveal p { margin: 0.4em 0; }
+
+.reveal .muted { color: $pl-muted; }
+.reveal .ice { color: $pl-ice; }
+.reveal .mars { color: $pl-mars; }
+.reveal .small { font-size: 0.7em; }
+
+// image captions sit under the figure in muted grey
+.reveal figcaption, .reveal .caption {
+  color: $pl-muted;
+  font-size: 0.55em;
+  line-height: 1.25;
+  margin-top: 0.3em;
+  text-align: left;
+}
+.reveal figure { margin: 0; }
+.reveal img { margin: 0; }
+
+// picture credit, bottom right, above the footer line
+.reveal .credit {
+  position: absolute;
+  right: 0;
+  bottom: 0.4em;
+  font-size: 0.42em;
+  color: $pl-muted;
+  text-align: right;
+  max-width: 70%;
+}
+
+// full-bleed photo slides: text block over a dark gradient at the bottom
+.reveal section.bleed {
+  padding: 0;
+}
+.reveal .bleed-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3em 3% 1.6em;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.97) 100%);
+}
+.reveal .bleed-box h3 {
+  color: $pl-text;
+  font-size: 1.45em;
+  margin: 0 0 0.3em 0;
+}
+.reveal .bleed-box p { margin: 0.2em 0; }
+
+// big numbers
+.reveal .stat {
+  margin-bottom: 0.9em;
+}
+.reveal .stat .n {
+  display: block;
+  font-family: $presentation-heading-font;
+  font-size: 1.9em;
+  font-weight: bold;
+  color: $pl-mars;
+  line-height: 1.1;
+}
+.reveal .stat .l {
+  display: block;
+  font-size: 0.75em;
+  line-height: 1.25;
+}
+.reveal .stat.huge .n { font-size: 4.2em; }
+
+// career timeline
+.reveal .timeline {
+  font-size: 0.72em;
+  border-left: 3px solid $pl-muted;
+  margin-left: 0.5em;
+  padding-left: 1em;
+}
+.reveal .timeline p { margin: 0 0 0.75em 0; }
+.reveal .timeline strong { color: $pl-text; }
+.reveal .timeline p:last-child strong { color: $pl-mars; }
+
+// title slide: artwork on top, text block at the bottom, like the original deck
+.reveal .slides section.quarto-title-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+  padding-bottom: 1.2em;
+}
+.reveal .slides section.quarto-title-block h1.title {
+  font-size: 1.55em;
+  color: $pl-text;
+  text-align: left;
+  margin-bottom: 0.4em;
+  text-shadow: 0 0 18px #000, 0 0 6px #000;
+}
+.reveal .slides section.quarto-title-block .quarto-title-authors,
+.reveal .slides section.quarto-title-block .quarto-title-author {
+  display: block;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+}
+.reveal .slides section.quarto-title-block .quarto-title-author-name {
+  color: $pl-mars;
+  font-weight: bold;
+  font-size: 0.7em;
+}
+.reveal .slides section.quarto-title-block .quarto-title-affiliation {
+  color: $pl-text;
+  font-size: 0.55em;
+}
+.reveal .slides section.quarto-title-block .quarto-title-author-email { display: none; }
+.reveal .slides section.quarto-title-block .date,
+.reveal .slides section.quarto-title-block .institute {
+  color: $pl-muted;
+  font-size: 0.55em;
+  text-align: left;
+}
+
+// footer and slide number in muted grey
+.reveal .footer {
+  color: $pl-muted !important;
+  font-size: 15px !important;
+}
+.reveal .slide-number, .reveal .slide-number a {
+  color: $pl-muted !important;
+  background: none !important;
+  font-size: 15px !important;
+}
+.reveal .progress { background: #222; }
+.reveal .progress span { background: $pl-mars; }
+.reveal .controls .controls-arrow { color: $pl-muted; }
+.reveal .controls .controls-arrow:hover { color: $pl-mars; }
+
+// slide menu
+.slide-menu-wrapper .slide-menu { background-color: #141414 !important; }
+.slide-menu-wrapper .slide-menu-item { color: $pl-text !important; }
+.slide-menu-wrapper .slide-menu-item.active { color: $pl-mars !important; }
+
+// tables
+.reveal table td, .reveal table th { color: $pl-text; border-bottom: 1px solid #333; }
+
+// headings inside the bleed overlay are spans: a real heading there becomes a nested section
+.reveal .bleed-title {
+  display: block;
+  font-family: $presentation-heading-font;
+  font-size: 1.45em;
+  font-weight: bold;
+  line-height: 1.2;
+  color: $pl-text;
+  margin-bottom: 0.3em;
+}
+.reveal .bleed-link, .reveal .bleed-link a {
+  display: inline-block;
+  font-family: $presentation-heading-font;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: $pl-mars;
+  text-decoration: none;
+  margin-top: 0.3em;
+}
+
+// six-picture grid: equal picture heights so two rows fit under the title
+.reveal section.grid6 .column img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+}
+.reveal section.grid6 .columns { margin-bottom: 0.2em; }
+
+// reveal sets the title slide to display:block; force the flex column so the text sits at the bottom
+.reveal .slides section.quarto-title-block {
+  display: flex !important;
+  box-sizing: border-box;
+  padding-bottom: 1.5em !important;
+}
+
+// captions are block elements with their own spacing
+.reveal .caption {
+  display: block;
+  margin: 0.25em 0 0.5em 0;
+}
+
+// title slide: dark gradient behind the text, like the original deck
+.reveal .slides section.quarto-title-block {
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 72%, rgba(0,0,0,0.97) 100%);
+}
+
+// the institute line already carries the date; hide Quarto's separate date line on the title slide
+.reveal .slides section.quarto-title-block p.date { display: none; }
