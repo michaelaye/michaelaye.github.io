@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-eec68b17241c1efd3eae2de50d816e3e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-25dec783d6e1d11f8e0bba9e4fbb47f4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-eec68b17241c1efd3eae2de50d816e3e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c2b08e7e9e4d0725d7c99c9a799ba6e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b64bf133a05c9b35a1c1b0604a81005c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c2b08e7e9e4d0725d7c99c9a799ba6e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-26afa2c01cf3400a97bf41d86f5546f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b0c6006d3fd2782f1fe08c8df414fbfb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-26afa2c01cf3400a97bf41d86f5546f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0fbfe9aff5f668bef9b2e99a9c3693c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-00d76309760c3b6e232f28c7327edf51.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0fbfe9aff5f668bef9b2e99a9c3693c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -103,12 +104,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <!-- Mastodon (and general IndieAuth) link verification. Injected into the
      <head> of every page, so any URL on this domain can be listed in the
@@ -155,12 +150,10 @@ window.Quarto = {
 <meta name="twitter:title" content="Blog posts – Home">
 <meta name="twitter:image" content="https://michaelaye.github.io/posts/2026-04-12_equal-commute/images/map.png">
 <meta name="twitter:creator" content="@michaelaye">
-<meta name="twitter:image-height" content="1146">
-<meta name="twitter:image-width" content="1366">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -183,6 +176,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -212,13 +206,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -312,6 +312,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -326,15 +327,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Home</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -378,8 +378,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -407,7 +408,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(18)</span></div><div class="category" data-category="YWNhZGVtaWM=">academic <span class="quarto-category-count">(4)</span></div><div class="category" data-category="YXJjaGl2ZQ==">archive <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmlibGlvZ3JhcGh5">bibliography <span class="quarto-category-count">(4)</span></div><div class="category" data-category="Y2l0aXplbi1zY2llbmNl">citizen-science <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29uZGE=">conda <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y29yZWdpc3RyYXRpb24=">coregistration <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y3Jz">crs <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y3R4">ctx <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YQ==">data <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGVidWdnaW5n">debugging <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZHVja2Ri">duckdb <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Zm9saXVt">folium <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2RhbA==">gdal <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Vvc3BhdGlhbA==">geospatial <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Z2l0aHViLWFjdGlvbnM=">github-actions <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aGFja2luZw==">hacking <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aG9tZWFzc2lzdGFudA==">homeassistant <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aXNpcw==">isis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFtYmE=">mamba <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFycw==">mars <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bWF0cGxvdGxpYg==">matplotlib <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmFzYS1hZHM=">nasa-ads <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmJkZXY=">nbdev <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bnNzZGM=">nssdc <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b3Blbi1zb3VyY2U=">open-source <span class="quarto-category-count">(4)</span></div><div class="category" data-category="b3BlbnJvdXRlc2VydmljZQ==">openrouteservice <span class="quarto-category-count">(1)</span></div><div class="category" data-category="b3BlbnN0cmVldG1hcA==">openstreetmap <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cDR0b29scw==">p4tools <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGhvdG9ncmFtbWV0cnk=">photogrammetry <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGxhbmV0JTIwZm91cg==">planet four <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGxhbmV0LWZvdXI=">planet-four <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGxhbmV0YXJ5">planetary <span class="quarto-category-count">(3)</span></div><div class="category" data-category="cGxhbmV0YXJ5cHk=">planetarypy <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGxvdHRpbmc=">plotting <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHJvag==">proj <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(11)</span></div><div class="category" data-category="cXVhcnRv">quarto <span class="quarto-category-count">(4)</span></div><div class="category" data-category="cmFzdGVyaW8=">rasterio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVwcm9kdWNpYmlsaXR5">reproducibility <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmlveGFycmF5">rioxarray <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2VjdXJpdHk=">security <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2hpbnlsaXZl">shinylive <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c29mdHdhcmUlMjBtYW5hZ2VtZW50">software management <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c3BpY2U=">spice <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGhlcm1vc3RhdHM=">thermostats <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHV5YQ==">tuya <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dW5jZXJ0YWludHk=">uncertainty <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d2Vi">web <span class="quarto-category-count">(1)</span></div><div class="category" data-category="eGFycmF5">xarray <span class="quarto-category-count">(1)</span></div><div class="category" data-category="emVub2Rv">zenodo <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -420,18 +421,18 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cHl0aG9uJTJDcGxhbmV0YXJ5JTJDZ2Vvc3BhdGlhbCUyQ2dkYWwlMkNwcm9qJTJDcmFzdGVyaW8lMkNjcnM=" data-listing-date-sort="1788307200000" data-listing-file-modified-sort="1788994917216" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2257">
-<div class="thumbnail"><a href="./posts/iau-crs-identification-failures/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="cHl0aG9uJTJDcGxhbmV0YXJ5JTJDZ2Vvc3BhdGlhbCUyQ2dkYWwlMkNwcm9qJTJDcmFzdGVyaW8lMkNjcnM=" data-listing-date-sort="1788307200000" data-listing-file-modified-sort="1794491089324" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2257">
+<div class="thumbnail"><a href="./posts/iau-crs-identification-failures/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/iau-crs-identification-failures/index.html" class="no-external">Four ways your GIS stack loses a planetary CRS</a>
+<a href="./posts/iau-crs-identification-failures/index.html" class="no-external-icon">Four ways your GIS stack loses a planetary CRS</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/iau-crs-identification-failures/index.html" class="no-external">IAU_2015 is a versioned authority, and most readers drop the version</a>
+<a href="./posts/iau-crs-identification-failures/index.html" class="no-external-icon">IAU_2015 is a versioned authority, and most readers drop the version</a>
 </div>
 <div class="listing-categories">
 
@@ -450,30 +451,32 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('Y3Jz'); return false;">crs</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/iau-crs-identification-failures/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/iau-crs-identification-failures/index.html" class="no-external-icon">
 If you work with Earth data, a CRS round-trip is boring: you write <code>EPSG:32618</code>, you read it back, <code>to_authority()</code> returns <code>('EPSG', '32618')</code>, and you never think about it again.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/iau-crs-identification-failures/index.html" class="no-external">
+<a href="./posts/iau-crs-identification-failures/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-09-02
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="cGxhbmV0LWZvdXIlMkNwNHRvb2xzJTJDcHl0aG9uJTJDY2l0aXplbi1zY2llbmNlJTJDbWFycyUyQ3VuY2VydGFpbnR5JTJDemVub2RvJTJDbmJkZXY=" data-listing-date-sort="1786579200000" data-listing-file-modified-sort="1788994917214" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="756">
-<div class="thumbnail"><a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-categories="cGxhbmV0LWZvdXIlMkNwNHRvb2xzJTJDcHl0aG9uJTJDY2l0aXplbi1zY2llbmNlJTJDbWFycyUyQ3VuY2VydGFpbnR5JTJDemVub2RvJTJDbmJkZXY=" data-listing-date-sort="1786579200000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="756">
+<div class="thumbnail"><a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external">Planet Four’s catalog now ships its own uncertainty</a>
+<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external-icon">Planet Four’s catalog now ships its own uncertainty</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external">Every marking in the Planet Four catalog is an average of many citizen-science clicks — and the pipeline always measured how much those clicks disagreed. Those numbers just never made it into the published files. <code>p4tools</code> 0.23 fixes that, and adds a per-tile quality API built on top.</a>
+<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external-icon">Every marking in the Planet Four catalog is an average of many citizen-science clicks — and the pipeline always measured how much those clicks disagreed. Those numbers just never made it into the published files. <code>p4tools</code> 0.23 fixes that, and adds a per-tile quality API built on top.</a>
 </div>
 <div class="listing-categories">
 
@@ -494,30 +497,32 @@ If you work with Earth data, a CRS round-trip is boring: you write <code>EPSG:32
 <div class="listing-category" onclick="window.quartoListingCategory('bmJkZXY='); return false;">nbdev</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external-icon">
 Every fan and blotch in the Planet Four catalog is a <em>cluster</em>: many volunteers mark the same feature, DBSCAN decides which of their clicks belong together, and the pipeline…<strong></strong><strong></strong>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external">
+<a href="./posts/2026-08-13_planet-four-uncertainty-api/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-08-13
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="cHl0aG9uJTJDcGxhbmV0YXJ5JTJDcGxhbmV0YXJ5cHklMkNuc3NkYyUyQ3plbm9kbyUyQ2FyY2hpdmUlMkNyZXByb2R1Y2liaWxpdHk=" data-listing-date-sort="1778716800000" data-listing-file-modified-sort="1788994917214" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1614">
-<div class="thumbnail"><a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="cHl0aG9uJTJDcGxhbmV0YXJ5JTJDcGxhbmV0YXJ5cHklMkNuc3NkYyUyQ3plbm9kbyUyQ2FyY2hpdmUlMkNyZXByb2R1Y2liaWxpdHk=" data-listing-date-sort="1778716800000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1614">
+<div class="thumbnail"><a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external">A longitudinal archive of the NSSDC planetary fact sheets, 1996–2025</a>
+<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external-icon">A longitudinal archive of the NSSDC planetary fact sheets, 1996–2025</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external">Why I scraped 29 years of Wayback Machine snapshots, what’s in the dataset, and how it powers <code>planetarypy.constants</code></a>
+<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external-icon">Why I scraped 29 years of Wayback Machine snapshots, what’s in the dataset, and how it powers <code>planetarypy.constants</code></a>
 </div>
 <div class="listing-categories">
 
@@ -536,30 +541,32 @@ Every fan and blotch in the Planet Four catalog is a <em>cluster</em>: many volu
 <div class="listing-category" onclick="window.quartoListingCategory('cmVwcm9kdWNpYmlsaXR5'); return false;">reproducibility</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external-icon">
 NASA’s NSSDC planetary fact sheets are the textbook reference many planetary scientist have bookmarked: one HTML page per body, with the bond albedo, surface pressure, ring…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external">
+<a href="./posts/2026-05-14_nssdc-factsheets-archive/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-05-14
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="cHl0aG9uJTJDc3BpY2UlMkNwbGFuZXRhcnklMkNzZWN1cml0eSUyQ2R1Y2tkYg==" data-listing-date-sort="1778544000000" data-listing-file-modified-sort="1788994917214" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="892">
-<div class="thumbnail"><a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="cHl0aG9uJTJDc3BpY2UlMkNwbGFuZXRhcnklMkNzZWN1cml0eSUyQ2R1Y2tkYg==" data-listing-date-sort="1778544000000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="892">
+<div class="thumbnail"><a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external">Red-teaming spice-kernel-db: Even SPICE kernels expose attack surfaces</a>
+<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external-icon">Red-teaming spice-kernel-db: Even SPICE kernels expose attack surfaces</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external">A path-traversal primitive, a new verify command, and learning to prune what NAIF/ESA rotate out</a>
+<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external-icon">A path-traversal primitive, a new verify command, and learning to prune what NAIF/ESA rotate out</a>
 </div>
 <div class="listing-categories">
 
@@ -574,30 +581,32 @@ NASA’s NSSDC planetary fact sheets are the textbook reference many planetary s
 <div class="listing-category" onclick="window.quartoListingCategory('ZHVja2Ri'); return false;">duckdb</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external-icon">
 <code>spice-kernel-db</code> is the content-aware SPICE kernel database I use to keep track of which kernels live where across missions. Today it went from 0.12.0 to 0.13.4 in five…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external">
+<a href="./posts/2026-05-12_spice-kernel-db-redteam/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-05-12
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbCUyQ29wZW5yb3V0ZXNlcnZpY2UlMkNvcGVuc3RyZWV0bWFwJTJDZm9saXVt" data-listing-date-sort="1775952000000" data-listing-file-modified-sort="1788994917214" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="489">
-<div class="thumbnail"><a href="./posts/2026-04-12_equal-commute/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbCUyQ29wZW5yb3V0ZXNlcnZpY2UlMkNvcGVuc3RyZWV0bWFwJTJDZm9saXVt" data-listing-date-sort="1775952000000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="489">
+<div class="thumbnail"><a href="./posts/2026-04-12_equal-commute/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-04-12_equal-commute/images/map.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external">Finding the Equal-Commute Zone Between Two Workplaces</a>
+<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external-icon">Finding the Equal-Commute Zone Between Two Workplaces</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external">A small tool for the two-body problem of picking where to live</a>
+<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external-icon">A small tool for the two-body problem of picking where to live</a>
 </div>
 <div class="listing-categories">
 
@@ -612,30 +621,32 @@ NASA’s NSSDC planetary fact sheets are the textbook reference many planetary s
 <div class="listing-category" onclick="window.quartoListingCategory('Zm9saXVt'); return false;">folium</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/2026-04-12_equal-commute/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external-icon">
 When two people in a household work in different parts of a city, picking where to live is an optimization problem the usual house-hunting tools don’t solve. Single-origin…<em></em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external">
+<a href="./posts/2026-04-12_equal-commute/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-04-12
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="bWFycyUyQ2N0eCUyQ2lzaXMlMkNwaG90b2dyYW1tZXRyeSUyQ2NvcmVnaXN0cmF0aW9u" data-listing-date-sort="1773100800000" data-listing-file-modified-sort="1788994917212" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1476">
-<div class="thumbnail"><a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="bWFycyUyQ2N0eCUyQ2lzaXMlMkNwaG90b2dyYW1tZXRyeSUyQ2NvcmVnaXN0cmF0aW9u" data-listing-date-sort="1773100800000" data-listing-file-modified-sort="1794491089320" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1476">
+<div class="thumbnail"><a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./posts/2026-03-10_isis-two-image-matching/images/beforeafter.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external">Lessons from Matching Two Mars Images with ISIS</a>
+<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external-icon">Lessons from Matching Two Mars Images with ISIS</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external">What happens when bundle adjustment meets repetitive terrain, free networks, and 6-meter pixels</a>
+<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external-icon">What happens when bundle adjustment meets repetitive terrain, free networks, and 6-meter pixels</a>
 </div>
 <div class="listing-categories">
 
@@ -650,30 +661,32 @@ When two people in a household work in different parts of a city, picking where 
 <div class="listing-category" onclick="window.quartoListingCategory('Y29yZWdpc3RyYXRpb24='); return false;">coregistration</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external-icon">
 When you need to align two overlapping satellite images of Mars to sub-pixel accuracy, the USGS ISIS photogrammetry suite is the standard toolkit. It has been used to…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external">
+<a href="./posts/2026-03-10_isis-two-image-matching/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-10
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="cHl0aG9uJTJDd2ViJTJDZGF0YSUyQ3NoaW55bGl2ZQ==" data-listing-date-sort="1772668800000" data-listing-file-modified-sort="1788994917216" data-listing-date-modified-sort="1772755200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="872">
-<div class="thumbnail"><a href="./posts/github-releases-as-data-cdn/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="cHl0aG9uJTJDd2ViJTJDZGF0YSUyQ3NoaW55bGl2ZQ==" data-listing-date-sort="1772668800000" data-listing-file-modified-sort="1794491089323" data-listing-date-modified-sort="1772755200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="872">
+<div class="thumbnail"><a href="./posts/github-releases-as-data-cdn/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external">Using GitHub Releases as a Free Data CDN for Browser-Based Science Apps</a>
+<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external-icon">Using GitHub Releases as a Free Data CDN for Browser-Based Science Apps</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external">Serve large datasets to Pyodide/Shinylive apps without any infrastructure</a>
+<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external-icon">Serve large datasets to Pyodide/Shinylive apps without any infrastructure</a>
 </div>
 <div class="listing-categories">
 
@@ -686,30 +699,32 @@ When you need to align two overlapping satellite images of Mars to sub-pixel acc
 <div class="listing-category" onclick="window.quartoListingCategory('c2hpbnlsaXZl'); return false;">shinylive</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/github-releases-as-data-cdn/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external-icon">
 You’ve built an interactive data exploration app that runs entirely in the browser using Pyodide or Shinylive — no server needed. But where do you put the data?
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external">
+<a href="./posts/github-releases-as-data-cdn/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-05
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="cXVhcnRvJTJDYWNhZGVtaWMlMkNvcGVuLXNvdXJjZSUyQ2dpdGh1Yi1hY3Rpb25zJTJDYmlibGlvZ3JhcGh5" data-listing-date-sort="1772582400000" data-listing-file-modified-sort="1788994917216" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1051">
-<div class="thumbnail"><a href="./posts/homepage-setup/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="cXVhcnRvJTJDYWNhZGVtaWMlMkNvcGVuLXNvdXJjZSUyQ2dpdGh1Yi1hY3Rpb25zJTJDYmlibGlvZ3JhcGh5" data-listing-date-sort="1772582400000" data-listing-file-modified-sort="1794491089323" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1051">
+<div class="thumbnail"><a href="./posts/homepage-setup/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/homepage-setup/index.html" class="no-external">Building an Academic Homepage with Quarto</a>
+<a href="./posts/homepage-setup/index.html" class="no-external-icon">Building an Academic Homepage with Quarto</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/homepage-setup/index.html" class="no-external">Auto-updating bibliography, custom extensions, and GitHub Actions — the full stack</a>
+<a href="./posts/homepage-setup/index.html" class="no-external-icon">Auto-updating bibliography, custom extensions, and GitHub Actions — the full stack</a>
 </div>
 <div class="listing-categories">
 
@@ -724,30 +739,32 @@ You’ve built an interactive data exploration app that runs entirely in the bro
 <div class="listing-category" onclick="window.quartoListingCategory('YmlibGlvZ3JhcGh5'); return false;">bibliography</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/homepage-setup/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/homepage-setup/index.html" class="no-external-icon">
 Most academic homepages are either a bare-bones departmental page that hasn’t been updated since 2018, or an overengineered React app that took a month to build. I wanted…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/homepage-setup/index.html" class="no-external">
+<a href="./posts/homepage-setup/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-04
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="cHl0aG9uJTJDcXVhcnRvJTJDYWNhZGVtaWMlMkNiaWJsaW9ncmFwaHklMkNvcGVuLXNvdXJjZSUyQ25hc2EtYWRz" data-listing-date-sort="1772496000000" data-listing-file-modified-sort="1788994917215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="624">
-<div class="thumbnail"><a href="./posts/ads-bib-tools/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="cHl0aG9uJTJDcXVhcnRvJTJDYWNhZGVtaWMlMkNiaWJsaW9ncmFwaHklMkNvcGVuLXNvdXJjZSUyQ25hc2EtYWRz" data-listing-date-sort="1772496000000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="624">
+<div class="thumbnail"><a href="./posts/ads-bib-tools/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/ads-bib-tools/index.html" class="no-external">ads-bib-tools: Fetch Your Full Publication List from NASA ADS</a>
+<a href="./posts/ads-bib-tools/index.html" class="no-external-icon">ads-bib-tools: Fetch Your Full Publication List from NASA ADS</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/ads-bib-tools/index.html" class="no-external">ORCID-based bibliography management for Quarto and static sites</a>
+<a href="./posts/ads-bib-tools/index.html" class="no-external-icon">ORCID-based bibliography management for Quarto and static sites</a>
 </div>
 <div class="listing-categories">
 
@@ -764,30 +781,32 @@ Most academic homepages are either a bare-bones departmental page that hasn’t 
 <div class="listing-category" onclick="window.quartoListingCategory('bmFzYS1hZHM='); return false;">nasa-ads</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/ads-bib-tools/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/ads-bib-tools/index.html" class="no-external-icon">
 Existing ADS bibliography tools like adstex, filltex, and bibslurp are all designed for LaTeX workflows: you have a <code>.tex</code> file with <code>\cite{}</code> commands, and they resolve the…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/ads-bib-tools/index.html" class="no-external">
+<a href="./posts/ads-bib-tools/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-03
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="cXVhcnRvJTJDYWNhZGVtaWMlMkNiaWJsaW9ncmFwaHklMkNvcGVuLXNvdXJjZQ==" data-listing-date-sort="1772409600000" data-listing-file-modified-sort="1788994917215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="344">
-<div class="thumbnail"><a href="./posts/chronobib-quarto-extension/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="cXVhcnRvJTJDYWNhZGVtaWMlMkNiaWJsaW9ncmFwaHklMkNvcGVuLXNvdXJjZQ==" data-listing-date-sort="1772409600000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="344">
+<div class="thumbnail"><a href="./posts/chronobib-quarto-extension/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/chronobib-quarto-extension/index.html" class="no-external">chronobib: Group Your Quarto Bibliography by Year</a>
+<a href="./posts/chronobib-quarto-extension/index.html" class="no-external-icon">chronobib: Group Your Quarto Bibliography by Year</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/chronobib-quarto-extension/index.html" class="no-external">A companion to highlight-author for academic publication pages</a>
+<a href="./posts/chronobib-quarto-extension/index.html" class="no-external-icon">A companion to highlight-author for academic publication pages</a>
 </div>
 <div class="listing-categories">
 
@@ -800,30 +819,32 @@ Existing ADS bibliography tools like adstex, filltex, and bibslurp are all desig
 <div class="listing-category" onclick="window.quartoListingCategory('b3Blbi1zb3VyY2U='); return false;">open-source</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/chronobib-quarto-extension/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/chronobib-quarto-extension/index.html" class="no-external-icon">
 After publishing highlight-author earlier today, I extracted the other half of my bibliography tooling into its own extension: chronobib.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/chronobib-quarto-extension/index.html" class="no-external">
+<a href="./posts/chronobib-quarto-extension/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-02
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbCUyQ3hhcnJheSUyQ3Jpb3hhcnJheSUyQ2RlYnVnZ2luZw==" data-listing-date-sort="1772409600000" data-listing-file-modified-sort="1788994917217" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="427">
-<div class="thumbnail"><a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbCUyQ3hhcnJheSUyQ3Jpb3hhcnJheSUyQ2RlYnVnZ2luZw==" data-listing-date-sort="1772409600000" data-listing-file-modified-sort="1794491089325" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="427">
+<div class="thumbnail"><a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external">Why rioxarray 0.21 Won’t Install with xarray 2026</a>
+<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external-icon">Why rioxarray 0.21 Won’t Install with xarray 2026</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external">Tracing a version pin from a slice indexing regression</a>
+<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external-icon">Tracing a version pin from a slice indexing regression</a>
 </div>
 <div class="listing-categories">
 
@@ -838,30 +859,32 @@ After publishing highlight-author earlier today, I extracted the other half of m
 <div class="listing-category" onclick="window.quartoListingCategory('ZGVidWdnaW5n'); return false;">debugging</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external-icon">
 If you’ve recently tried to install <code>rioxarray</code> alongside a current <code>xarray</code>, you’ve likely hit something like this:
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external">
+<a href="./posts/rioxarray-xarray-version-pin/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-02
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="cXVhcnRvJTJDYWNhZGVtaWMlMkNiaWJsaW9ncmFwaHklMkNvcGVuLXNvdXJjZQ==" data-listing-date-sort="1772409600000" data-listing-file-modified-sort="1788994917216" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="436">
-<div class="thumbnail"><a href="./posts/highlight-author-quarto-extension/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="cXVhcnRvJTJDYWNhZGVtaWMlMkNiaWJsaW9ncmFwaHklMkNvcGVuLXNvdXJjZQ==" data-listing-date-sort="1772409600000" data-listing-file-modified-sort="1794491089323" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="436">
+<div class="thumbnail"><a href="./posts/highlight-author-quarto-extension/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external">highlight-author: A Quarto Extension to Highlight Your Name in Bibliographies</a>
+<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external-icon">highlight-author: A Quarto Extension to Highlight Your Name in Bibliographies</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external">Because every CV, grant proposal, and publication page needs it</a>
+<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external-icon">Because every CV, grant proposal, and publication page needs it</a>
 </div>
 <div class="listing-categories">
 
@@ -874,30 +897,32 @@ If you’ve recently tried to install <code>rioxarray</code> alongside a current
 <div class="listing-category" onclick="window.quartoListingCategory('b3Blbi1zb3VyY2U='); return false;">open-source</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/highlight-author-quarto-extension/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external-icon">
 If you’ve ever built an academic homepage, a CV, or a grant proposal in Quarto, you’ve probably wanted one simple thing: <strong>make your own name stand out</strong> in the bibliography.
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external">
+<a href="./posts/highlight-author-quarto-extension/index.html" class="no-external-icon">
 <div class="listing-date">
 2026-03-02
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="aG9tZWFzc2lzdGFudCUyQ3R1eWElMkN0aGVybW9zdGF0cyUyQ3B5dGhvbg==" data-listing-date-sort="1678060800000" data-listing-file-modified-sort="1788994917209" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="535">
-<div class="thumbnail"><a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="aG9tZWFzc2lzdGFudCUyQ3R1eWElMkN0aGVybW9zdGF0cyUyQ3B5dGhvbg==" data-listing-date-sort="1678060800000" data-listing-file-modified-sort="1794491089319" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="535">
+<div class="thumbnail"><a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2023-03-06_Tuya_thermostats/zigbee_info.png" alt="Manufacturer string shown after “by”"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external">Integrate Zigbee Tuya Thermostats into Home Assistant</a>
+<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external-icon">Integrate Zigbee Tuya Thermostats into Home Assistant</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external">How to add unsupported ones to ZHA</a>
+<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external-icon">How to add unsupported ones to ZHA</a>
 </div>
 <div class="listing-categories">
 
@@ -910,31 +935,30 @@ If you’ve ever built an academic homepage, a CV, or a grant proposal in Quarto
 <div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external-icon">
 Let me start by saying that my only work in this knowledge gathering was the combination of several internet searches. The real genius lies in the group of people creating…
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external">
+<a href="./posts/2023-03-06_Tuya_thermostats/index.html" class="no-external-icon">
 <div class="listing-date">
 2023-03-06
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="cHl0aG9uJTJDY29uZGElMkNzb2Z0d2FyZSUyMG1hbmFnZW1lbnQ=" data-listing-date-sort="1634322970000" data-listing-file-modified-sort="1788994917217" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1281">
-<div class="thumbnail"><a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="cHl0aG9uJTJDY29uZGElMkNzb2Z0d2FyZSUyMG1hbmFnZW1lbnQ=" data-listing-date-sort="1634322970000" data-listing-file-modified-sort="1794491089325" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1281">
+<div class="thumbnail"><a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external">Minimal Conda Setup Instructions</a>
+<a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external-icon">Minimal Conda Setup Instructions</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
@@ -944,30 +968,32 @@ Let me start by saying that my only work in this knowledge gathering was the com
 <div class="listing-category" onclick="window.quartoListingCategory('c29mdHdhcmUlMjBtYW5hZ2VtZW50'); return false;">software management</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external-icon">
 <strong>Update 2026:</strong> This post originally told you to install <code>mamba</code> alongside <code>conda</code>. That advice is obsolete. Since conda 23.10 the fast <code>libmamba</code> solver is conda’s <em>default</em>, so plain <code>…</code><code></code><code></code><code></code><code></code>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external">
+<a href="./posts/minimal-conda-setup-instructions/index.html" class="no-external-icon">
 <div class="listing-date">
 2021-10-15
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="aGFja2luZyUyQ3B5dGhvbg==" data-listing-date-sort="1632279845000" data-listing-file-modified-sort="1788994917215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="438">
-<div class="thumbnail"><a href="./posts/execute-speedtest-regularly/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="aGFja2luZyUyQ3B5dGhvbg==" data-listing-date-sort="1632279845000" data-listing-file-modified-sort="1794491089322" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="438">
+<div class="thumbnail"><a href="./posts/execute-speedtest-regularly/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/execute-speedtest-regularly/index.html" class="no-external">Testing your internet speed regularly</a>
+<a href="./posts/execute-speedtest-regularly/index.html" class="no-external-icon">Testing your internet speed regularly</a>
 </h3>
 <div class="listing-subtitle">
-<a href="./posts/execute-speedtest-regularly/index.html" class="no-external">Use crontab and a bit of Python to store speedtest results in a CSV.</a>
+<a href="./posts/execute-speedtest-regularly/index.html" class="no-external-icon">Use crontab and a bit of Python to store speedtest results in a CSV.</a>
 </div>
 <div class="listing-categories">
 
@@ -976,31 +1002,30 @@ Let me start by saying that my only work in this knowledge gathering was the com
 <div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/execute-speedtest-regularly/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/execute-speedtest-regularly/index.html" class="no-external-icon">
 This post is making use of the <code>speedtest</code> command line version of Ookla’s speedtest tools, which you can get here for various OSes: https://www.speedtest.net/apps/cli
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/execute-speedtest-regularly/index.html" class="no-external">
+<a href="./posts/execute-speedtest-regularly/index.html" class="no-external-icon">
 <div class="listing-date">
 2021-09-22
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="Y29uZGElMkNtYW1iYSUyQ3NvZnR3YXJlJTIwbWFuYWdlbWVudA==" data-listing-date-sort="1631301310000" data-listing-file-modified-sort="1788994917217" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="186">
-<div class="thumbnail"><a href="./posts/mamba-is-the-new-conda/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="Y29uZGElMkNtYW1iYSUyQ3NvZnR3YXJlJTIwbWFuYWdlbWVudA==" data-listing-date-sort="1631301310000" data-listing-file-modified-sort="1794491089325" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="186">
+<div class="thumbnail"><a href="./posts/mamba-is-the-new-conda/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/mamba-is-the-new-conda/index.html" class="no-external">Mamba is the new Conda</a>
+<a href="./posts/mamba-is-the-new-conda/index.html" class="no-external-icon">Mamba is the new Conda</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/mamba-is-the-new-conda/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Y29uZGE='); return false;">conda</div>
@@ -1010,61 +1035,59 @@ This post is making use of the <code>speedtest</code> command line version of Oo
 <div class="listing-category" onclick="window.quartoListingCategory('c29mdHdhcmUlMjBtYW5hZ2VtZW50'); return false;">software management</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/mamba-is-the-new-conda/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/mamba-is-the-new-conda/index.html" class="no-external-icon">
 Mamba is a CLI tool to manage conda environments and a drop-in replacement for the <code>conda</code> CLI tool. It is built in C/C++ and hence resolves package dependencies much faster…<code></code>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/mamba-is-the-new-conda/index.html" class="no-external">
+<a href="./posts/mamba-is-the-new-conda/index.html" class="no-external-icon">
 <div class="listing-date">
 2021-09-10
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="cGxhbmV0JTIwZm91cg==" data-listing-date-sort="1407196800000" data-listing-file-modified-sort="1788994917216" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="981">
-<div class="thumbnail"><a href="./posts/fan-creation/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-categories="cGxhbmV0JTIwZm91cg==" data-listing-date-sort="1407196800000" data-listing-file-modified-sort="1794491089323" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="981">
+<div class="thumbnail"><a href="./posts/fan-creation/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/fan-creation/20140805_fan_creation_25_1.png" alt="png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/fan-creation/index.html" class="no-external">Fan Creation</a>
+<a href="./posts/fan-creation/index.html" class="no-external-icon">Fan Creation</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/fan-creation/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('cGxhbmV0JTIwZm91cg=='); return false;">planet four</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/fan-creation/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/fan-creation/index.html" class="no-external-icon">
 I wrote this blog post 2 weeks ago, but I wanted to show the IPython notebook in its full glory, so I got delayed posting this until I finally had finished my Blogger blog…<em></em>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/fan-creation/index.html" class="no-external">
+<a href="./posts/fan-creation/index.html" class="no-external-icon">
 <div class="listing-date">
 2014-08-05
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="cGxvdHRpbmclMkNtYXRwbG90bGli" data-listing-date-sort="1378166400000" data-listing-file-modified-sort="1788994917217" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="323">
-<div class="thumbnail"><a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-categories="cGxvdHRpbmclMkNtYXRwbG90bGli" data-listing-date-sort="1378166400000" data-listing-file-modified-sort="1794491089325" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="323">
+<div class="thumbnail"><a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external">Matplotlib Ticklabel Formats</a>
+<a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external-icon">Matplotlib Ticklabel Formats</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external"></a>
-</div>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('cGxvdHRpbmc='); return false;">plotting</div>
@@ -1072,12 +1095,14 @@ I wrote this blog post 2 weeks ago, but I wanted to show the IPython notebook in
 <div class="listing-category" onclick="window.quartoListingCategory('bWF0cGxvdGxpYg=='); return false;">matplotlib</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external-icon">
 If you are a heavy matplotlib user, you are bound to have seen the funny offset numbers in the top left of the plot window:
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external">
+<a href="./posts/matplotlib-ticklabel-formats/index.html" class="no-external-icon">
 <div class="listing-date">
 2013-09-03
 </div>
@@ -1091,15 +1116,50 @@ If you are a heavy matplotlib user, you are bound to have seen the funny offset 
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1174,11 +1234,30 @@ If you are a heavy matplotlib user, you are bound to have seen the funny offset 
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/michaelaye\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1192,8 +1271,70 @@ If you are a heavy matplotlib user, you are bound to have seen the funny offset 
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1207,6 +1348,7 @@ If you are a heavy matplotlib user, you are bound to have seen the funny offset 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1369,44 +1511,54 @@ If you are a heavy matplotlib user, you are bound to have seen the funny offset 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1504,6 +1656,9 @@ If you are a heavy matplotlib user, you are bound to have seen the funny offset 
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

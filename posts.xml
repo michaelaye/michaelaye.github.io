@@ -9,7 +9,7 @@
 <link>https://michaelaye.github.io/posts.html</link>
 <atom:link href="https://michaelaye.github.io/posts.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.10.18</generator>
+<generator>quarto-1.11.9</generator>
 <lastBuildDate>Wed, 02 Sep 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Four ways your GIS stack loses a planetary CRS</title>
